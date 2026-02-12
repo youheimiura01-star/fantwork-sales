@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FantWorkコンサルティング様 営業支援提案書 | アイドマ・ホールディングス</title>
+<style>
+  :root {
+    --primary: #1a3a6b;
+    --primary-light: #2a5298;
+    --accent: #e8f0fe;
+    --accent-border: #4a8af4;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --card-shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-top: 24px solid var(--primary-light);
+  }
+  .header-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 18px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .header p {
+    font-size: 15px;
+    opacity: 0.9;
+  }
+  .header .meta {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  /* Navigation */
+  .nav {
+    background: var(--white);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav a {
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--accent);
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary);
+  }
+  .section-number {
+    background: var(--primary);
+    color: var(--white);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .section-desc {
+    color: var(--text-light);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  /* Domain Grid */
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .domain-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    border-left: 4px solid var(--accent-border);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .domain-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-lg);
+  }
+  .domain-card .num {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    margin-bottom: 8px;
+  }
+  .domain-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .domain-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .domain-card .tags {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .domain-card .tag {
+    background: var(--accent);
+    color: var(--primary-light);
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* Script Section */
+  .script-container {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow-lg);
+    overflow: hidden;
+  }
+  .script-phase {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 28px 32px;
+  }
+  .script-phase:last-child { border-bottom: none; }
+  .phase-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .phase-label.opening { background: #dbeafe; color: #1e40af; }
+  .phase-label.gatekeeper { background: #fef3c7; color: #92400e; }
+  .phase-label.main { background: #d1fae5; color: #065f46; }
+  .phase-label.objection { background: #fce7f3; color: #9d174d; }
+  .phase-label.closing { background: #ede9fe; color: #5b21b6; }
+
+  .script-phase h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .talk-block {
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .talk-block.speaker-self {
+    background: #eff6ff;
+    border-left: 3px solid #3b82f6;
+  }
+  .talk-block.speaker-other {
+    background: #fef9ee;
+    border-left: 3px solid #f59e0b;
+  }
+  .talk-block .speaker {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .talk-block.speaker-self .speaker { color: #2563eb; }
+  .talk-block.speaker-other .speaker { color: #d97706; }
+
+  /* Branch */
+  .branch-container {
+    margin: 16px 0;
+    padding: 16px 20px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    border: 1px dashed #94a3b8;
+  }
+  .branch-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .branch-title::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .branch-case {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: var(--white);
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .branch-case:last-child { margin-bottom: 0; }
+  .branch-case strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .branch-case.positive { border-left: 3px solid var(--success); }
+  .branch-case.neutral { border-left: 3px solid var(--warning); }
+  .branch-case.negative { border-left: 3px solid var(--danger); }
+
+  /* Form Script */
+  .form-script-box {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow-lg);
+    padding: 32px;
+  }
+  .form-script-box h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .form-script-box .subtitle {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+  }
+  .form-template {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    position: relative;
+  }
+  .form-template .placeholder {
+    background: #fef3c7;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #92400e;
+    font-size: 13px;
+  }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: var(--primary-light); }
+
+  /* Point box */
+  .point-box {
+    background: #fffbeb;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .point-box strong {
+    color: #92400e;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-light);
+    font-size: 12px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 40px;
+  }
+
+  /* Print */
+  @media print {
+    .nav { display: none; }
+    .domain-card { break-inside: avoid; }
+    .script-phase { break-inside: avoid; }
+  }
+
+  @media (max-width: 640px) {
+    .domain-grid { grid-template-columns: 1fr; }
+    .script-phase { padding: 20px 18px; }
+    .form-script-box { padding: 20px; }
+    .header { padding: 32px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="header-label">Sales Strategy Proposal</div>
+  <h1>FantWorkコンサルティング様<br>営業支援ご提案書</h1>
+  <p>介護・医療・福祉 人材紹介の新規開拓を加速する営業戦略</p>
+  <div class="meta">提案元: 株式会社アイドマ・ホールディングス ｜ 対象エリア: 北関東（群馬・埼玉・栃木・茨城）</div>
+</header>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#domains">ターゲットドメイン20案</a>
+    <a href="#phone-script">電話営業スクリプト</a>
+    <a href="#form-script">フォーム営業スクリプト</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ====================================================== -->
+<!-- SECTION 1: ターゲットドメイン 20案                       -->
+<!-- ====================================================== -->
+<section class="section" id="domains">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2>ターゲットドメイン 20案</h2>
+  </div>
+  <p class="section-desc">FantWorkコンサルティング様が北関東エリアで人材紹介サービスを提案すべき施設カテゴリです。各カテゴリの特徴と営業ポイントを整理しています。</p>
+
+  <div class="domain-grid">
+
+    <!-- 1 -->
+    <div class="domain-card">
+      <div class="num">1</div>
+      <h3>特別養護老人ホーム（特養）</h3>
+      <p>要介護3以上の高齢者が入所する公的施設。常時介護職員・看護職員の確保が必要で、慢性的な人手不足。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">高需要</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="domain-card">
+      <div class="num">2</div>
+      <h3>介護老人保健施設（老健）</h3>
+      <p>在宅復帰を目指すリハビリ中心の施設。看護師・理学療法士・作業療法士の需要が高い。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">リハビリ</span></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="domain-card">
+      <div class="num">3</div>
+      <h3>有料老人ホーム（介護付・住宅型）</h3>
+      <p>民間運営の高齢者施設。サービス品質の競争が激しく、質の高い人材確保が経営課題。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">民間</span></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="domain-card">
+      <div class="num">4</div>
+      <h3>グループホーム（認知症対応型）</h3>
+      <p>認知症高齢者が少人数で共同生活する施設。認知症ケアの経験を持つ介護職員が求められる。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">認知症</span></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="domain-card">
+      <div class="num">5</div>
+      <h3>デイサービス（通所介護）</h3>
+      <p>日帰りで介護サービスを提供。事業所数が多く、地域密着型の営業に適している。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">通所</span></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="domain-card">
+      <div class="num">6</div>
+      <h3>訪問介護事業所</h3>
+      <p>利用者宅を訪問して介護を提供。ヘルパーの確保が最大の課題で、人材紹介ニーズが極めて高い。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">訪問</span><span class="tag">高需要</span></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="domain-card">
+      <div class="num">7</div>
+      <h3>訪問看護ステーション</h3>
+      <p>在宅医療の要。看護師の採用難易度が高く、紹介手数料への投資意欲が強い。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">訪問</span><span class="tag">高単価</span></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="domain-card">
+      <div class="num">8</div>
+      <h3>病院（一般・療養型）</h3>
+      <p>看護師・准看護師・看護助手の大量採用ニーズ。夜勤対応可能な人材は特に希少。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">大規模</span></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="domain-card">
+      <div class="num">9</div>
+      <h3>診療所・クリニック</h3>
+      <p>地域密着の医療機関。看護師・医療事務のニーズ。個人経営が多く意思決定が速い。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">地域密着</span></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="domain-card">
+      <div class="num">10</div>
+      <h3>サービス付き高齢者向け住宅（サ高住）</h3>
+      <p>バリアフリーの賃貸住宅に介護サービスを付帯。急増中で人材確保が追いつかない事業者が多い。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">成長市場</span></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="domain-card">
+      <div class="num">11</div>
+      <h3>居宅介護支援事業所</h3>
+      <p>ケアマネジャーが在籍しケアプランを作成。ケアマネの採用は難易度が高く紹介依頼が発生しやすい。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">ケアマネ</span></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="domain-card">
+      <div class="num">12</div>
+      <h3>デイケア（通所リハビリテーション）</h3>
+      <p>医療機関併設のリハビリ施設。理学療法士・作業療法士・言語聴覚士の需要が高い。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">リハビリ</span></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="domain-card">
+      <div class="num">13</div>
+      <h3>障害者支援施設（入所・通所）</h3>
+      <p>障害福祉サービスを提供。介護福祉士・生活支援員が必要で、福祉分野の人材紹介需要あり。</p>
+      <div class="tags"><span class="tag">福祉</span><span class="tag">障害</span></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="domain-card">
+      <div class="num">14</div>
+      <h3>就労継続支援事業所（A型・B型）</h3>
+      <p>障害者の就労を支援する事業所。職業指導員・生活支援員の確保が課題。</p>
+      <div class="tags"><span class="tag">福祉</span><span class="tag">就労支援</span></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="domain-card">
+      <div class="num">15</div>
+      <h3>放課後等デイサービス</h3>
+      <p>障害児の放課後支援。急速に事業所が増加しており、保育士・児童指導員の採用ニーズが急拡大。</p>
+      <div class="tags"><span class="tag">福祉</span><span class="tag">児童</span><span class="tag">成長市場</span></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="domain-card">
+      <div class="num">16</div>
+      <h3>小規模多機能型居宅介護</h3>
+      <p>通い・訪問・泊まりを組み合わせたサービス。多機能ゆえに幅広い職種の人材が必要。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">地域密着</span></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="domain-card">
+      <div class="num">17</div>
+      <h3>介護付きケアハウス（軽費老人ホーム）</h3>
+      <p>低所得者向けの入所施設。公的性格が強いが、介護職員の確保には民間と同じ課題を抱える。</p>
+      <div class="tags"><span class="tag">介護</span><span class="tag">公的</span></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="domain-card">
+      <div class="num">18</div>
+      <h3>地域包括支援センター</h3>
+      <p>市町村の高齢者相談窓口。保健師・社会福祉士・主任ケアマネの配置が義務。自治体委託先への提案が有効。</p>
+      <div class="tags"><span class="tag">福祉</span><span class="tag">自治体</span></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="domain-card">
+      <div class="num">19</div>
+      <h3>調剤薬局・ドラッグストア</h3>
+      <p>薬剤師・登録販売者の採用ニーズ。在宅医療対応の薬局増加により、訪問薬剤管理の人材も需要あり。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">薬局</span></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="domain-card">
+      <div class="num">20</div>
+      <h3>歯科医院（訪問歯科対応）</h3>
+      <p>訪問歯科診療を行う歯科医院。歯科衛生士の人材不足が深刻で、紹介ニーズが拡大中。</p>
+      <div class="tags"><span class="tag">医療</span><span class="tag">歯科</span><span class="tag">訪問</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- SECTION 2: 電話営業トークスクリプト                       -->
+<!-- ====================================================== -->
+<section class="section" id="phone-script">
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2>電話営業トークスクリプト</h2>
+  </div>
+  <p class="section-desc">FantWorkコンサルティングの営業担当者が、北関東エリアの介護・医療・福祉施設に電話し、人材紹介サービスを提案するためのスクリプトです。相手の反応に応じた分岐を含みます。</p>
+
+  <div class="script-container">
+
+    <!-- Phase 1: 受付突破 -->
+    <div class="script-phase">
+      <div class="phase-label gatekeeper">PHASE 1</div>
+      <h3>受付突破</h3>
+
+      <div class="talk-block speaker-self">
+        <div class="speaker">自分（FantWork）</div>
+        お忙しいところ恐れ入ります。<br>
+        介護・医療専門の人材紹介を行っております、FantWorkコンサルティングの<span class="placeholder">【自分の名前】</span>と申します。<br><br>
+        御施設の<strong>採用ご担当者様</strong>、もしくは<strong>施設長様</strong>にお繋ぎいただくことは可能でしょうか？<br>
+        介護職員様・看護師様の採用に関するご案内でお電話しております。
+      </div>
+
+      <div class="branch-container">
+        <div class="branch-title">相手の反応による分岐</div>
+
+        <div class="branch-case positive">
+          <strong>A. 「少々お待ちください」（取り次いでもらえる場合）</strong>
+          → ありがとうございます。お手数おかけいたします。<br>
+          → <strong>PHASE 3「本題トーク」へ進む</strong>
+        </div>
+
+        <div class="branch-case neutral">
+          <strong>B. 「どのようなご用件ですか？」（用件を聞かれた場合）</strong>
+          はい、ありがとうございます。<br>
+          現在、北関東エリアの介護・医療施設様に<strong>採用コストを抑えながら即戦力人材をご紹介する</strong>サービスのご案内をしております。<br>
+          1〜2分ほどで概要をお伝えできますので、ご担当者様にお繋ぎいただけますと幸いです。
+        </div>
+
+        <div class="branch-case negative">
+          <strong>C. 「今は間に合っています」「結構です」（断られた場合）</strong>
+          承知いたしました。突然のお電話で失礼いたしました。<br>
+          もし今後、<strong>急な欠員や採用でお困りの際</strong>にお力になれるかと思いますので、<br>
+          お手元に資料だけお送りさせていただいてもよろしいでしょうか？<br>
+          → <strong>FAXまたはメールアドレスを確認</strong>し、資料送付につなげる
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: 担当者不在時 -->
+    <div class="script-phase">
+      <div class="phase-label opening">PHASE 2</div>
+      <h3>担当者不在・時間指定の場合</h3>
+
+      <div class="talk-block speaker-other">
+        <div class="speaker">相手（受付）</div>
+        「担当者は今、席を外しております」「会議中です」
+      </div>
+
+      <div class="talk-block speaker-self">
+        <div class="speaker">自分（FantWork）</div>
+        承知いたしました。それでは改めてお電話させていただきたいのですが、<br>
+        <strong>ご担当者様のお名前</strong>と、<strong>お戻りのお時間</strong>を教えていただけますでしょうか？<br><br>
+        <em>（名前がわかれば次回「○○様宛にお電話しました」と言え、取り次ぎ率が大幅に向上する）</em>
+      </div>
+
+      <div class="point-box">
+        <strong>POINT:</strong> 担当者名を取得できた場合、次回架電時は「先日お電話させていただきました件で、○○様をお願いいたします」と伝える。これだけで受付突破率が約2倍になる。
+      </div>
+    </div>
+
+    <!-- Phase 3: 本題 -->
+    <div class="script-phase">
+      <div class="phase-label main">PHASE 3</div>
+      <h3>本題トーク（担当者と接続後）</h3>
+
+      <div class="talk-block speaker-self">
+        <div class="speaker">自分（FantWork）</div>
+        お忙しいところありがとうございます。<br>
+        介護・医療専門の人材紹介を行っております、FantWorkコンサルティングの<span class="placeholder">【自分の名前】</span>と申します。<br><br>
+        本日は、御施設の<strong>人材採用に関して、お力になれることがないか</strong>と思いお電話いたしました。<br><br>
+        突然のお電話で恐縮ですが、現在<strong>介護職員様や看護師様の採用</strong>でお困りのことはございませんか？
+      </div>
+
+      <div class="branch-container">
+        <div class="branch-title">相手の反応による分岐</div>
+
+        <div class="branch-case positive">
+          <strong>A. 「実は人が足りなくて…」「探しているところです」（ニーズあり）</strong>
+          そうでしたか。やはりこのエリアは人材確保が大変ですよね。<br><br>
+          弊社は<strong>現役の看護師がコンサルタント</strong>として在籍しておりまして、求職者の方のスキルや適性を<strong>現場目線で正確に見極めた上で</strong>ご紹介しております。<br>
+          そのため、<strong>入職後のミスマッチが非常に少ない</strong>とご評価いただいております。<br><br>
+          具体的には、どのような職種の方をお探しでしょうか？<br>
+          → <strong>PHASE 5「クロージング」へ</strong>
+        </div>
+
+        <div class="branch-case neutral">
+          <strong>B. 「今すぐではないが、いずれは…」（潜在ニーズ）</strong>
+          承知いたしました。今すぐでなくても結構でございます。<br><br>
+          実は、北関東エリアの介護施設様では、<strong>急な退職や産休に備えて、あらかじめ人材紹介会社と繋がっておく</strong>というケースが増えております。<br>
+          ご登録いただくだけでしたら費用は一切かかりませんので、<strong>「いざという時のための保険」</strong>として、ぜひ弊社の情報をお手元に置いていただければと思います。<br><br>
+          簡単な資料をお送りしてもよろしいでしょうか？
+        </div>
+
+        <div class="branch-case negative">
+          <strong>C. 「他社を使っている」「間に合っている」（既存取引先あり）</strong>
+          なるほど、既にお取り組みされていらっしゃるんですね。<br><br>
+          ちなみに差し支えなければ、今お使いの紹介会社様のサービスで<strong>何かお困りの点</strong>はございませんか？<br>
+          例えば「紹介される方の質にばらつきがある」「紹介までに時間がかかる」などのお声をよく伺うのですが…<br><br>
+          弊社は<strong>現役看護師がマッチング</strong>を行うため、<strong>現場で即戦力となる人材を迅速にご紹介</strong>できるのが特徴です。<br>
+          比較検討用に資料だけお送りしてもよろしいでしょうか？
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4: 反論対応 -->
+    <div class="script-phase">
+      <div class="phase-label objection">PHASE 4</div>
+      <h3>よくある反論と切り返し</h3>
+
+      <div class="branch-container">
+        <div class="branch-title">反論パターン別の対応</div>
+
+        <div class="branch-case negative">
+          <strong>「紹介手数料が高いのでは？」</strong>
+          ご費用の件、ごもっともでございます。<br>
+          弊社は<strong>完全成功報酬型</strong>ですので、ご紹介した方が実際にご入職されるまで費用は一切発生いたしません。<br>
+          また、早期退職の場合は<strong>返金保証制度</strong>もございますので、リスクを最小限に抑えていただけます。
+        </div>
+
+        <div class="branch-case negative">
+          <strong>「ハローワークで十分」</strong>
+          確かにハローワークは無料で利用できますよね。<br>
+          ただ、最近は<strong>ハローワークだけでは応募が集まりにくい</strong>というお声もよく伺います。<br>
+          弊社をご利用いただいている施設様の中にも、「ハローワークと併用」されている方が多く、<strong>採用チャネルを増やすことで採用スピードが上がった</strong>とのお声をいただいております。
+        </div>
+
+        <div class="branch-case negative">
+          <strong>「忙しいので手短に」「時間がない」</strong>
+          お忙しいところ大変申し訳ございません。<br>
+          それでは<strong>30秒だけ</strong>お時間をいただけますでしょうか。<br><br>
+          弊社は<strong>現役看護師がマッチング</strong>する介護・医療専門の人材紹介です。<strong>成功報酬型で初期費用ゼロ</strong>。<br>
+          詳細は<strong>資料をお送り</strong>しますので、お時間のある時にご覧いただければ幸いです。<br>
+          メールアドレスかFAX番号を教えていただけますか？
+        </div>
+
+        <div class="branch-case negative">
+          <strong>「以前、紹介会社を使って失敗した」</strong>
+          そうでしたか。ご不快な思いをされたのですね。<br>
+          差し支えなければ、どのような点がお困りだったか教えていただけますか？<br><br>
+          <em>（相手の不満を聞いた上で）</em><br>
+          弊社は<strong>現役の医療従事者がコンサルタント</strong>として対応しますので、<strong>現場を理解した上での人選</strong>が可能です。<br>
+          一度だけお試しいただくことも可能ですので、ぜひご検討いただければ幸いです。
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5: クロージング -->
+    <div class="script-phase">
+      <div class="phase-label closing">PHASE 5</div>
+      <h3>クロージング（アポイント獲得）</h3>
+
+      <div class="talk-block speaker-self">
+        <div class="speaker">自分（FantWork）</div>
+        ありがとうございます。<br>
+        それでは、具体的にどのような人材をお探しか、また御施設の特徴なども詳しくお伺いした上で、<strong>最適な候補者をお探し</strong>したいと思います。<br><br>
+        つきましては、<strong>一度お打ち合わせのお時間</strong>をいただけないでしょうか？<br>
+        オンラインでも訪問でも対応可能でございます。<br><br>
+        来週ですと、<strong>○曜日と○曜日</strong>のどちらがご都合よろしいでしょうか？
+      </div>
+
+      <div class="point-box">
+        <strong>POINT:</strong> 日程は「いつがよろしいですか？」ではなく<strong>「AとBどちらがよろしいですか？」</strong>と二択で提示する（二者択一法）。これにより「会わない」という選択肢を意識させず、アポイント獲得率が向上する。
+      </div>
+
+      <div class="talk-block speaker-self" style="margin-top: 16px;">
+        <div class="speaker">自分（FantWork）- 締めの挨拶</div>
+        ありがとうございます。それでは<strong>○月○日（○）○時</strong>にお伺い（接続）させていただきます。<br>
+        当日は、弊社の紹介実績や料金体系なども詳しくご説明いたします。<br><br>
+        本日はお忙しいところお時間をいただき、誠にありがとうございました。<br>
+        <span class="placeholder">【自分の名前】</span>がお電話いたしました。失礼いたします。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- SECTION 3: 問い合わせフォーム営業スクリプト                -->
+<!-- ====================================================== -->
+<section class="section" id="form-script">
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <h2>問い合わせフォーム営業スクリプト</h2>
+  </div>
+  <p class="section-desc">介護・医療・福祉施設のWebサイトにある問い合わせフォームから、人材紹介サービスを提案する際の文面テンプレートです。施設種別に応じて一部を変更してご利用ください。</p>
+
+  <!-- Template A: 汎用 -->
+  <div class="form-script-box" style="margin-bottom: 24px;">
+    <h3>テンプレートA: 汎用（全施設共通）</h3>
+    <div class="subtitle">介護施設・病院・福祉施設すべてに使える基本テンプレート</div>
+    <div class="form-template" id="templateA">【件名】
+介護・医療人材のご紹介について（FantWorkコンサルティング）
+
+【本文】
+<span class="placeholder">【施設名】</span> 採用ご担当者様
+
+突然のご連絡にて失礼いたします。
+介護・医療・福祉専門の人材紹介を行っております、株式会社FantWorkコンサルティングの<span class="placeholder">【自分の名前】</span>と申します。
+
+貴施設のホームページを拝見し、地域に根差した素晴らしい取り組みをされていると感じ、ぜひ採用面でお力添えができればと思いご連絡いたしました。
+
+弊社の特徴は以下の3点です。
+
+1. 現役の看護師がコンサルタントとして人材を見極め、現場で即戦力となる方をご紹介
+2. 完全成功報酬型のため、ご紹介した方が入職されるまで費用は一切不要
+3. 北関東エリア（群馬・埼玉・栃木・茨城）に特化し、地域の求職者ネットワークが充実
+
+現在、<span class="placeholder">【介護職員／看護師／リハビリ職】</span>をお探しの場合はもちろん、「今すぐではないが将来的に備えておきたい」という場合も、まずは情報交換の場としてお時間をいただければ幸いです。
+
+オンライン（15分程度）でのご説明も可能でございます。
+ご興味をお持ちいただけましたら、以下までお気軽にご返信くださいませ。
+
+---
+株式会社FantWorkコンサルティング
+<span class="placeholder">【自分の名前】</span>
+TEL: <span class="placeholder">【電話番号】</span>
+Mail: <span class="placeholder">【メールアドレス】</span>
+URL: https://fantwork.com/
+---
+
+お忙しい中、最後までお読みいただきありがとうございました。
+貴施設のますますのご発展を心よりお祈り申し上げます。</div>
+    <button class="copy-btn" onclick="copyTemplate('templateA')">コピーする</button>
+  </div>
+
+  <!-- Template B: 緊急採用 -->
+  <div class="form-script-box" style="margin-bottom: 24px;">
+    <h3>テンプレートB: 急募・欠員対応向け</h3>
+    <div class="subtitle">求人広告を出している施設や、急な退職で人材不足が発生している施設向け</div>
+    <div class="form-template" id="templateB">【件名】
+急なスタッフ不足でお困りではございませんか？（人材紹介のご案内）
+
+【本文】
+<span class="placeholder">【施設名】</span> 採用ご担当者様
+
+突然のご連絡、失礼いたします。
+介護・医療専門の人材紹介会社、FantWorkコンサルティングの<span class="placeholder">【自分の名前】</span>と申します。
+
+この度、貴施設にて<span class="placeholder">【介護職員／看護師】</span>を募集されているとの情報を拝見し、お力になれるのではないかと思いご連絡いたしました。
+
+弊社には現在、北関東エリアで転職を希望される介護・看護職の方が多数ご登録されております。中には「すぐにでも働きたい」という即日勤務可能な方もいらっしゃいます。
+
+【弊社の特徴】
+- 現役の看護師がコンサルタントを務め、スキル・適性を正確に見極めてご紹介
+- 完全成功報酬型（入職するまで費用ゼロ）
+- 早期退職時の返金保証あり
+- ご依頼から最短3営業日で候補者をご提案
+
+「まずは1名だけ試しに」といったご利用も歓迎しております。
+よろしければ、貴施設のご要望をお伺いするお時間を15分ほどいただけないでしょうか。
+
+お気軽にご返信、またはお電話いただければ幸いです。
+
+---
+株式会社FantWorkコンサルティング
+<span class="placeholder">【自分の名前】</span>
+TEL: <span class="placeholder">【電話番号】</span>
+Mail: <span class="placeholder">【メールアドレス】</span>
+URL: https://fantwork.com/
+---</div>
+    <button class="copy-btn" onclick="copyTemplate('templateB')">コピーする</button>
+  </div>
+
+  <!-- Template C: 新規開設 -->
+  <div class="form-script-box">
+    <h3>テンプレートC: 新規開設施設向け</h3>
+    <div class="subtitle">新しくオープンする施設や、事業拡大で増員が必要な施設向け</div>
+    <div class="form-template" id="templateC">【件名】
+新規開設に伴うスタッフ採用のお手伝いについて
+
+【本文】
+<span class="placeholder">【施設名】</span> ご担当者様
+
+突然のご連絡にて失礼いたします。
+介護・医療・福祉専門の人材紹介を行っております、FantWorkコンサルティングの<span class="placeholder">【自分の名前】</span>と申します。
+
+この度、貴施設が新規開設（増床）を予定されていると伺い、オープニングスタッフの採用面でお役に立てるのではないかと思いご連絡いたしました。
+
+新規開設の際は、短期間で複数名の採用が必要となるケースが多く、求人媒体だけでは十分な応募が集まりにくいというお声をよく伺います。
+
+弊社では、北関東エリアの介護・看護職の求職者ネットワークを活かし、施設のオープン時期に合わせた計画的な人材紹介が可能です。
+
+【ご提案内容】
+- 開設スケジュールに合わせた段階的な人材ご紹介
+- 施設のコンセプトに合った人材の選定（現役看護師がマッチング）
+- 完全成功報酬型のため、採用計画段階でのご相談は無料
+
+開設準備でお忙しいかと存じますが、オンラインで15分程度のお打ち合わせからでも承ります。
+ご興味をお持ちいただけましたら、お気軽にご返信くださいませ。
+
+---
+株式会社FantWorkコンサルティング
+<span class="placeholder">【自分の名前】</span>
+TEL: <span class="placeholder">【電話番号】</span>
+Mail: <span class="placeholder">【メールアドレス】</span>
+URL: https://fantwork.com/
+---
+
+貴施設のご開設を心よりお祝い申し上げます。</div>
+    <button class="copy-btn" onclick="copyTemplate('templateC')">コピーする</button>
+  </div>
+
+</section>
+
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <p>本提案書は株式会社アイドマ・ホールディングスが株式会社FantWorkコンサルティング様向けに作成した営業支援資料です。</p>
+  <p style="margin-top: 4px;">&copy; AIDMA Holdings, Inc. All rights reserved.</p>
+</footer>
+
+<script>
+function copyTemplate(id) {
+  const el = document.getElementById(id);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = el.parentElement.querySelector('.copy-btn');
+    const original = btn.textContent;
+    btn.textContent = 'コピーしました';
+    btn.style.background = '#059669';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+    }, 2000);
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
